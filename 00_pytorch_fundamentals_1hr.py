@@ -1,4 +1,4 @@
-# %% [0] [markdown]
+# %% [markdown]
 # # PyTorch Fundamentals in 1 Hour
 #
 # This walkthrough is a trimmed version of `00_pytorch_fundamentals.ipynb`.
@@ -53,7 +53,7 @@ def describe_tensor(name: str, x: torch.Tensor) -> None:
 
 print(f"PyTorch version: {torch.__version__}")
 
-# %% [2] [markdown]
+# %% [markdown]
 # ## How to use this deck live
 #
 # Because the team already read the notebook:
@@ -66,7 +66,7 @@ print(f"PyTorch version: {torch.__version__}")
 # - medium emphasis: views, permute, indexing
 # - low emphasis: scalar/vector/matrix taxonomy
 
-# %% [3] [markdown]
+# %%  [markdown]
 # ## Optional agent-driven mode with `pyreplab`
 #
 # If you want Copilot CLI or another coding agent to step through this file in a
@@ -87,7 +87,7 @@ print(f"PyTorch version: {torch.__version__}")
 # This lets an agent execute individual `# %%` cells, inspect intermediate
 # tensors, and explain outputs without losing state between commands.
 
-# %% [4] [markdown]
+# %%  [markdown]
 # ## 1. Why PyTorch if we already know NumPy?
 #
 # The short answer:
@@ -98,7 +98,7 @@ print(f"PyTorch version: {torch.__version__}")
 #
 # For today, we focus on tensors first.
 
-# %% [5]
+# %%
 np_array = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.float32)
 pt_tensor = torch.tensor([[1, 2, 3], [4, 5, 6]], dtype=torch.float32)
 
@@ -137,7 +137,6 @@ print(f"scalar.item() -> {scalar.item()}\n")
 describe_tensor("vector", vector)
 describe_tensor("matrix", matrix)
 describe_tensor("tensor_3d", tensor_3d)
-
 # %% [8] [markdown]
 # ## 3. The first debug checklist: shape, dtype, device
 #
@@ -159,7 +158,7 @@ describe_tensor("x_zeros", x_zeros)
 describe_tensor("x_ones", x_ones)
 describe_tensor("x_random", x_random)
 
-# %% [10] [markdown]
+# %% [markdown]
 # ### Teaching note
 #
 # When something fails in PyTorch, pause and ask:
@@ -169,7 +168,7 @@ describe_tensor("x_random", x_random)
 #
 # If the team learns that reflex today, the session is worth it.
 
-# %% [11] [markdown]
+# %% [markdown]
 # ### LLM lens: token IDs -> embeddings -> logits
 #
 # The three tensor shapes you will keep seeing in LLM code are:
@@ -180,17 +179,25 @@ describe_tensor("x_random", x_random)
 # That shape pipeline is worth anchoring early.
 
 # %% [12]
+feature_size = 3
+lr = torch.nn.Linear(feature_size,1)
+print(lr.weight.shape)
+print(lr.bias.shape)
+
 vocab_size = 8
 hidden_size = 4
 
+# %%
 token_ids = torch.tensor(
     [
         [1, 5, 2],
         [4, 3, 0],
     ]
 )
-embedding = torch.nn.Embedding(num_embeddings=vocab_size, embedding_dim=hidden_size)
+
 lm_head = torch.nn.Linear(hidden_size, vocab_size)
+# %%
+embedding = torch.nn.Embedding(num_embeddings=vocab_size, embedding_dim=hidden_size)
 
 hidden_states = embedding(token_ids)
 logits = lm_head(hidden_states)
@@ -228,7 +235,7 @@ print("\nAfter converting to float32:")
 describe_tensor("fixed_tensor", fixed_tensor)
 print("linear32(fixed_tensor) =", linear32(fixed_tensor))
 
-# %% [15] [markdown]
+# %%  [markdown]
 # ### Ask the room
 #
 # Before moving on, ask:
@@ -236,7 +243,7 @@ print("linear32(fixed_tensor) =", linear32(fixed_tensor))
 # - was it a shape problem, dtype problem, or device problem?
 # - what would happen if the input were `int64` instead?
 
-# %% [16] [markdown]
+# %% [markdown]
 # ## 4. NumPy -> PyTorch: copy vs shared memory
 #
 # This is one of the most important sections for a NumPy audience.
@@ -244,7 +251,7 @@ print("linear32(fixed_tensor) =", linear32(fixed_tensor))
 # `torch.tensor(array)` copies data.
 # `torch.from_numpy(array)` shares memory with the NumPy array on CPU.
 
-# %% [17]
+# [17]
 array = np.arange(1, 6, dtype=np.float32)
 tensor_copied = torch.tensor(array)
 tensor_shared = torch.from_numpy(array)
