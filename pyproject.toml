@@ -1,0 +1,21 @@
+[project]
+name = "llm-pytorch-fundamentals-session"
+version = "0.1.0"
+description = "Standalone LLM-oriented PyTorch fundamentals learning session."
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+dependencies = [
+    "numpy>=2.0,<3",
+    "torch>=2.8,<3",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29,<7",
+]
+agent = [
+    "pyreplab>=0.3.7,<0.4",
+]
+
+[tool.uv]
+package = false
